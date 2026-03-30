@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>S.Remove | Background Removal for Fast Product Teams</title>
+    <meta
+      name="description"
+      content="S.Remove is a focused background removal product with a dedicated studio, manual cleanup tools, and batch ZIP exports."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/styles.css') }}"
+    />
+  </head>
+  <body>
+    <div class="page-shell landing-shell">
+      <header class="topbar">
+        <a class="brand" href="/">
+          <span class="brand-mark">S.</span>
+          <span class="brand-text">Remove</span>
+        </a>
+
+        <nav class="nav-links">
+          <a href="#product">Product</a>
+          <a href="#workflow">Workflow</a>
+          <a href="/studio">Studio</a>
+        </nav>
+      </header>
+
+      <main class="landing-main">
+        <section class="landing-hero">
+          <div class="landing-copy">
+            <p class="eyebrow">Minimal overview</p>
+            <h1>Background removal with a real studio behind it.</h1>
+            <p class="hero-text">
+              S.Remove keeps the landing page clean and moves all heavy lifting
+              into a dedicated studio. Remove single images, inspect edges,
+              refine manually, or run batch jobs and download a ZIP.
+            </p>
+
+            <div class="hero-actions">
+              <a class="button primary" href="/studio">Open Studio</a>
+              <a class="button secondary" href="#product">See Product Notes</a>
+            </div>
+
+            <ul class="hero-metrics">
+              <li>Single-image cleanup studio</li>
+              <li>Live batch ZIP processing</li>
+              <li>Native PNG export</li>
+            </ul>
+          </div>
+
+          <aside class="landing-summary-card">
+            <span class="summary-label">What is inside</span>
+            <ul class="summary-list">
+              <li>AI cutout with cleaner edge defaults</li>
+              <li>Manual erase and restore brushes</li>
+              <li>Magnifier and temporary matte backgrounds</li>
+              <li>Batch remove flow with progress tracking</li>
+            </ul>
+            <a class="button tertiary wide" href="/studio">Go To Studio</a>
+          </aside>
+        </section>
+
+        <section class="landing-info" id="product">
+          <div class="section-heading compact">
+            <p class="eyebrow">Product</p>
+            <h2>Focused landing, deeper tooling where it matters.</h2>
+          </div>
+
+          <div class="landing-info-grid">
+            <article class="feature-card">
+              <span class="feature-index">01</span>
+              <h3>Dedicated studio route</h3>
+              <p>
+                The actual remove flow now lives on
+                <strong>/studio</strong>, keeping the public-facing landing page
+                lighter and clearer.
+              </p>
+            </article>
+            <article class="feature-card">
+              <span class="feature-index">02</span>
+              <h3>Manual inspection tools</h3>
+              <p>
+                Use magnified preview and temporary black or white mattes to
+                catch leftover pixels before exporting.
+              </p>
+            </article>
+            <article class="feature-card">
+              <span class="feature-index">03</span>
+              <h3>Batch delivery</h3>
+              <p>
+                Upload multiple files, track progress live, and download the
+                results as a ZIP when the queue finishes.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="steps" id="workflow">
+          <div class="section-heading compact">
+            <p class="eyebrow">Workflow</p>
+            <h2>Start here, do the work in the studio.</h2>
+          </div>
+
+          <div class="steps-grid">
+            <article class="step-card">
+              <span class="step-no">1</span>
+              <h3>Read the overview</h3>
+              <p>The landing page explains the tool without turning into the tool itself.</p>
+            </article>
+            <article class="step-card">
+              <span class="step-no">2</span>
+              <h3>Open /studio</h3>
+              <p>Single-image editing and batch processing both live in the dedicated workspace.</p>
+            </article>
+            <article class="step-card">
+              <span class="step-no">3</span>
+              <h3>Export with confidence</h3>
+              <p>Inspect edges, batch what you can, and use manual cleanup where precision matters.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>S.Remove | SXMWARE (C) 2026 All Rights Reserved</p>
+      </footer>
+    </div>
+  </body>
+</html>

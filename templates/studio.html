@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>S.Remove Studio | Precision Background Cleanup</title>
+    <meta
+      name="description"
+      content="Use S.Remove Studio for single-image cleanup, manual edge refinement, magnified review, and batch ZIP processing."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/styles.css') }}"
+    />
+    <script
+      src="{{ url_for('static', filename='js/studio.js') }}"
+      defer
+    ></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/">
+          <span class="brand-mark">S.</span>
+          <span class="brand-text">Remove</span>
+        </a>
+
+        <nav class="nav-links">
+          <a href="/">Landing</a>
+          <a href="#single-studio">Single</a>
+          <a href="#batch-studio">Batch</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="studio-hero">
+          <div class="section-heading">
+            <p class="eyebrow">Studio workspace</p>
+            <h1>Inspect, refine, and deliver clean cutouts.</h1>
+            <p class="hero-text">
+              Single-image cleanup lives here, including brush editing,
+              magnified inspection, temporary preview mattes, and a separate
+              batch flow for ZIP delivery.
+            </p>
+          </div>
+        </section>
+
+        <section class="editor-section" id="single-studio">
+          <div class="section-heading">
+            <p class="eyebrow">Single image</p>
+            <h2>Remove background, inspect leftovers, and refine by hand.</h2>
+            <p>
+              Matte previews and the magnifier help you catch small leftover
+              pixels without changing the exported PNG.
+            </p>
+          </div>
+
+          <div class="workspace-panel">
+            <form class="control-panel" data-upload-form>
+              <div class="panel-block">
+                <label class="dropzone" for="image-input" data-dropzone>
+                  <input
+                    id="image-input"
+                    name="image"
+                    type="file"
+                    accept=".png,.jpg,.jpeg,.webp"
+                    hidden
+                  />
+                  <span class="dropzone-icon"></span>
+                  <strong>Drop a single image or browse from your device</strong>
+                  <span class="dropzone-copy">
+                    Supports PNG, JPG, JPEG, and WEBP up to 30 MB.
+                  </span>
+                  <span class="file-pill" data-file-name>No file selected</span>
+                </label>
+              </div>
+
+              <div class="panel-block">
+                <div class="block-head">
+                  <h3>AI removal settings</h3>
+                  <span class="tiny-badge">Advanced</span>
+                </div>
+
+                <label class="field">
+                  <span class="field-label">Model</span>
+                  <select name="model" class="select-field" data-model-select>
+                    <option value="birefnet-general-lite" selected>BiRefNet General Lite - cleaner pro edges</option>
+                    <option value="isnet-general-use">ISNet General Use - balanced detail</option>
+                    <option value="u2net">U2Net - balanced quality</option>
+                    <option value="u2netp">U2NetP - faster preview</option>
+                  </select>
+                </label>
+
+                <label class="toggle">
+                  <input type="checkbox" name="alpha_matting" checked />
+                  <span class="toggle-copy">
+                    <strong>Enable edge refinement</strong>
+                    <small>Useful for hair, fabric, and product outlines.</small>
+                  </span>
+                </label>
+
+                <label class="toggle">
+                  <input type="checkbox" name="post_process_mask" checked />
+                  <span class="toggle-copy">
+                    <strong>Clean stray mask artifacts</strong>
+                    <small>Removes tiny leftover spots and isolated fragments.</small>
+                  </span>
+                </label>
+
+                <label class="range-group">
+                  <div class="range-head">
+                    <span>Foreground threshold</span>
+                    <output data-range-output>245</output>
+                  </div>
+                  <input
+                    type="range"
+                    name="alpha_matting_foreground_threshold"
+                    min="180"
+                    max="255"
+                    value="245"
+                    data-range-input
+                  />
+                </label>
+
+                <label class="range-group">
+                  <div class="range-head">
+                    <span>Background threshold</span>
+                    <output data-range-output>8</output>
+                  </div>
+                  <input
+                    type="range"
+                    name="alpha_matting_background_threshold"
+                    min="0"
+                    max="80"
+                    value="8"
+                    data-range-input
+                  />
+                </label>
+
+                <label class="range-group">
+                  <div class="range-head">
+                    <span>Mask erode size</span>
+                    <output data-range-output>3</output>
+                  </div>
+                  <input
+                    type="range"
+                    name="alpha_matting_erode_size"
+                    min="0"
+                    max="40"
+                    value="3"
+                    data-range-input
+                  />
+                </label>
+              </div>
+
+              <div class="panel-block quality-block">
+                <div class="block-head">
+                  <h3>Quality lock</h3>
+                  <span class="tiny-badge success">HD safe</span>
+                </div>
+                <ul class="quality-list">
+                  <li>No downscaling in the backend pipeline</li>
+                  <li>Matte preview does not affect export</li>
+                  <li>Manual edits export as native-size PNG</li>
+                </ul>
+              </div>
+
+              <div class="panel-block action-block">
+                <button class="button primary wide" type="submit" data-submit-button>
+                  Remove Background
+                </button>
+                <p class="status-message" data-status aria-live="polite">
+                  Select an image to start the AI cleanup.
+                </p>
+              </div>
+            </form>
+
+            <div class="studio-panel">
+              <div class="studio-meta">
+                <div class="meta-card">
+                  <span class="meta-label">Input</span>
+                  <strong data-input-resolution>Waiting for upload</strong>
+                </div>
+                <div class="meta-card">
+                  <span class="meta-label">Export</span>
+                  <strong data-export-resolution>Native PNG locked</strong>
+                </div>
+                <div class="meta-card">
+                  <span class="meta-label">Model</span>
+                  <strong data-model-badge>BiRefNet General Lite</strong>
+                </div>
+              </div>
+
+              <div class="preview-grid">
+                <article class="preview-card">
+                  <div class="preview-card-header">
+                    <span>Original image</span>
+                    <span class="preview-badge">Input</span>
+                  </div>
+                  <div class="preview-frame">
+                    <div class="preview-empty" data-original-placeholder>
+                      Your uploaded image will appear here.
+                    </div>
+                    <img
+                      class="preview-image hidden"
+                      data-original-image
+                      alt="Original upload preview"
+                    />
+                  </div>
+                </article>
+
+                <article class="preview-card editor-card">
+                  <div class="preview-card-header">
+                    <span>Cleanup editor</span>
+                    <span class="preview-badge success">Output</span>
+                  </div>
+
+                  <div class="editor-toolbar">
+                    <div class="tool-switch">
+                      <button
+                        class="tool-button is-active"
+                        type="button"
+                        data-tool-button
+                        data-tool="erase"
+                      >
+                        Erase residue
+                      </button>
+                      <button
+                        class="tool-button"
+                        type="button"
+                        data-tool-button
+                        data-tool="restore"
+                      >
+                        Restore pixels
+                      </button>
+                    </div>
+
+                    <div class="toolbar-actions">
+                      <button class="mini-button" type="button" data-undo-button disabled>
+                        Undo
+                      </button>
+                      <button class="mini-button" type="button" data-redo-button disabled>
+                        Redo
+                      </button>
+                      <button class="mini-button" type="button" data-reset-button disabled>
+                        Reset AI cutout
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="brush-panel">
+                    <label class="range-group compact">
+                      <div class="range-head">
+                        <span>Brush size</span>
+                        <output data-brush-size-output>44 px</output>
+                      </div>
+                      <input
+                        type="range"
+                        min="6"
+                        max="180"
+                        value="44"
+                        data-brush-size-input
+                      />
+                    </label>
+
+                    <label class="range-group compact">
+                      <div class="range-head">
+                        <span>Brush softness</span>
+                        <output data-brush-softness-output>68%</output>
+                      </div>
+                      <input
+                        type="range"
+                        min="5"
+                        max="100"
+                        value="68"
+                        data-brush-softness-input
+                      />
+                    </label>
+                  </div>
+
+                  <div class="view-controls">
+                    <div class="matte-group">
+                      <button class="matte-button is-active" type="button" data-matte-button data-matte="grid">
+                        Grid
+                      </button>
+                      <button class="matte-button" type="button" data-matte-button data-matte="black">
+                        Black
+                      </button>
+                      <button class="matte-button" type="button" data-matte-button data-matte="white">
+                        White
+                      </button>
+                    </div>
+
+                    <label class="range-group compact magnifier-control">
+                      <div class="range-head">
+                        <span>Magnifier zoom</span>
+                        <output data-magnifier-zoom-output>6x</output>
+                      </div>
+                      <input
+                        type="range"
+                        min="3"
+                        max="12"
+                        value="6"
+                        data-magnifier-zoom-input
+                      />
+                    </label>
+                  </div>
+
+                  <div class="editor-stage-grid">
+                    <div class="preview-frame transparent editor-frame" data-editor-frame data-matte="grid">
+                      <div class="preview-empty" data-result-placeholder>
+                        Run the AI cleanup first, then refine edges manually right
+                        inside the browser.
+                      </div>
+
+                      <div class="canvas-shell hidden" data-canvas-shell>
+                        <canvas
+                          class="editor-canvas"
+                          data-editor-canvas
+                          aria-label="Manual background cleanup canvas"
+                        ></canvas>
+                        <div class="brush-indicator hidden" data-brush-indicator></div>
+                      </div>
+                    </div>
+
+                    <aside class="inspector-card">
+                      <div class="preview-card-header">
+                        <span>Magnifier</span>
+                        <span class="preview-badge">Inspect</span>
+                      </div>
+                      <div class="magnifier-shell">
+                        <div class="preview-empty" data-magnifier-placeholder>
+                          Move over the editor to inspect edges closely.
+                        </div>
+                        <canvas
+                          class="magnifier-canvas hidden"
+                          data-magnifier-canvas
+                          width="220"
+                          height="220"
+                        ></canvas>
+                      </div>
+                      <p class="inspector-note">
+                        Matte previews and magnifier view are temporary helpers.
+                        They are never baked into the downloaded PNG.
+                      </p>
+                    </aside>
+                  </div>
+
+                  <div class="editor-footer">
+                    <p class="editor-note">
+                      Use <strong>Erase residue</strong> to remove leftovers.
+                      Switch to <strong>Restore pixels</strong> if the AI cuts
+                      into the subject too aggressively.
+                    </p>
+                    <button
+                      class="button tertiary hidden"
+                      type="button"
+                      data-download-button
+                    >
+                      Download HD PNG
+                    </button>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="batch-section" id="batch-studio">
+          <div class="section-heading">
+            <p class="eyebrow">Batch remove</p>
+            <h2>Queue multiple files, track progress live, and export a ZIP.</h2>
+            <p>
+              Batch mode skips manual editing, so difficult files can still need
+              a second pass in the single-image studio.
+            </p>
+          </div>
+
+          <div class="batch-grid">
+            <form class="control-panel batch-form" data-batch-form>
+              <div class="panel-block">
+                <label class="dropzone" for="batch-input" data-batch-dropzone>
+                  <input
+                    id="batch-input"
+                    name="images"
+                    type="file"
+                    accept=".png,.jpg,.jpeg,.webp"
+                    multiple
+                    hidden
+                  />
+                  <span class="dropzone-icon"></span>
+                  <strong>Drop multiple files or browse a batch</strong>
+                  <span class="dropzone-copy">
+                    The batch queue removes backgrounds for every uploaded file
+                    and packages successful results in one ZIP.
+                  </span>
+                  <span class="file-pill" data-batch-file-count>No files selected</span>
+                </label>
+              </div>
+
+              <div class="panel-block">
+                <div class="block-head">
+                  <h3>Batch processing settings</h3>
+                  <span class="tiny-badge">Queue</span>
+                </div>
+
+                <label class="field">
+                  <span class="field-label">Model</span>
+                  <select name="model" class="select-field">
+                    <option value="birefnet-general-lite" selected>BiRefNet General Lite - cleaner pro edges</option>
+                    <option value="isnet-general-use">ISNet General Use - balanced detail</option>
+                    <option value="u2net">U2Net - balanced quality</option>
+                    <option value="u2netp">U2NetP - faster preview</option>
+                  </select>
+                </label>
+
+                <label class="toggle">
+                  <input type="checkbox" name="alpha_matting" checked />
+                  <span class="toggle-copy">
+                    <strong>Enable edge refinement</strong>
+                    <small>Applies the same cleanup profile to every file in the queue.</small>
+                  </span>
+                </label>
+
+                <label class="toggle">
+                  <input type="checkbox" name="post_process_mask" checked />
+                  <span class="toggle-copy">
+                    <strong>Clean stray mask artifacts</strong>
+                    <small>Useful when the queue contains plain product shots.</small>
+                  </span>
+                </label>
+
+                <label class="range-group">
+                  <div class="range-head">
+                    <span>Foreground threshold</span>
+                    <output data-batch-range-output>245</output>
+                  </div>
+                  <input
+                    type="range"
+                    name="alpha_matting_foreground_threshold"
+                    min="180"
+                    max="255"
+                    value="245"
+                    data-batch-range-input
+                  />
+                </label>
+
+                <label class="range-group">
+                  <div class="range-head">
+                    <span>Background threshold</span>
+                    <output data-batch-range-output>8</output>
+                  </div>
+                  <input
+                    type="range"
+                    name="alpha_matting_background_threshold"
+                    min="0"
+                    max="80"
+                    value="8"
+                    data-batch-range-input
+                  />
+                </label>
+
+                <label class="range-group">
+                  <div class="range-head">
+                    <span>Mask erode size</span>
+                    <output data-batch-range-output>3</output>
+                  </div>
+                  <input
+                    type="range"
+                    name="alpha_matting_erode_size"
+                    min="0"
+                    max="40"
+                    value="3"
+                    data-batch-range-input
+                  />
+                </label>
+              </div>
+
+              <div class="panel-block note-panel">
+                <p class="batch-note">
+                  Batch remove cannot open the manual editor for each result, so
+                  edge-sensitive images can still come out imperfect.
+                </p>
+              </div>
+
+              <div class="panel-block action-block">
+                <button class="button primary wide" type="submit" data-batch-submit-button>
+                  Start Batch Remove
+                </button>
+                <p class="status-message" data-batch-status aria-live="polite">
+                  Add files to start a batch job.
+                </p>
+              </div>
+            </form>
+
+            <div class="batch-monitor">
+              <div class="preview-card">
+                <div class="preview-card-header">
+                  <span>Live monitor</span>
+                  <span class="preview-badge success">Queue</span>
+                </div>
+
+                <div class="progress-track">
+                  <div class="progress-fill" data-batch-progress-fill></div>
+                </div>
+
+                <div class="batch-summary">
+                  <strong data-batch-summary>Waiting for a batch job.</strong>
+                  <p data-batch-current>Current file and progress will appear here.</p>
+                </div>
+
+                <div class="batch-list" data-batch-file-list>
+                  <div class="batch-item empty">
+                    File-by-file progress will appear here after the batch starts.
+                  </div>
+                </div>
+
+                <button
+                  class="button tertiary hidden"
+                  type="button"
+                  data-batch-download-button
+                >
+                  Download Batch ZIP
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>S.Remove Studio | Single cleanup, inspection tools, and live batch ZIP delivery</p>
+      </footer>
+    </div>
+  </body>
+</html>
